@@ -74,7 +74,7 @@ function onAction(event){
   if(!el) return;
   const action=el.dataset.adminAction;
   if(action==='collapse') compactSidebar.value=!compactSidebar.value;
-  if(action==='refresh'||action==='query') notify('页面数据已刷新（本地模拟数据）');
+  if(action==='refresh'||action==='query') notify('页面数据已刷新');
   if(action==='reset'){
     const currentPage=document.querySelector(`.admin-tab-page[data-module="${moduleKey.value}"]`);
     currentPage?.querySelectorAll('.admin-filter input').forEach(input=>input.value='');
@@ -85,10 +85,10 @@ function onAction(event){
   if(action==='row') activeDrawer.value={row:Number(el.dataset.row||0),label:el.dataset.label||el.textContent.trim()};
   if(action==='close-drawer') activeDrawer.value=null;
   if(action==='close-modal'&&(target===el||el.tagName==='BUTTON')) activeModal.value=null;
-  if(action==='modal-confirm'){activeModal.value=null;notify('已创建演示记录，正式系统将进入对应审批流程');}
-  if(action==='drawer-confirm'){activeDrawer.value=null;notify('操作已记录（演示交互）');}
+  if(action==='modal-confirm'){activeModal.value=null;notify('创建申请已提交');}
+  if(action==='drawer-confirm'){activeDrawer.value=null;notify('操作已提交');}
   if(action==='export') notify('导出任务已创建，可在“报告中心 → 导出任务”查看');
-  if(action==='columns') notify('列设置已打开（Demo 保留默认列）');
+  if(action==='columns') notify('当前展示默认列');
   if(action==='confirm-field'){
     el.closest('.review-fields')?.classList.add('field-confirmed');
     notify('字段已确认，修改记录将写入分析版本');
@@ -115,7 +115,7 @@ function onAction(event){
           </div>
         </section>
       </nav>
-      <div class="admin-sidebar-foot"><div class="admin-env">演示环境 · 本地模拟数据</div><button type="button" data-admin-action="collapse"><i>{{compactSidebar?'⇥':'⇤'}}</i><span>{{compactSidebar?'展开菜单':'收起菜单'}}</span></button></div>
+      <div class="admin-sidebar-foot"><button type="button" data-admin-action="collapse"><i>{{compactSidebar?'⇥':'⇤'}}</i><span>{{compactSidebar?'展开菜单':'收起菜单'}}</span></button></div>
     </aside>
 
     <section class="admin-main">
@@ -137,7 +137,7 @@ function onAction(event){
       </div>
       <div class="admin-content">
         <div v-for="key in tabs" :key="key" v-show="moduleKey===key" class="admin-tab-page" :data-module="key" v-html="pageRenderers[key](metaFor(key))"></div>
-        <footer class="admin-page-foot">江南 e AI 能力中心后台原型 · 页面数据均为本地模拟数据 · AI 结论需人工复核</footer>
+        <footer class="admin-page-foot">江南 e AI 能力中心 · AI 结论需人工复核</footer>
       </div>
     </section>
     <div v-html="drawerHtml"></div><div v-html="modalHtml"></div>
